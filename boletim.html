@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boletim Escolar — Dashboard</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuração de tema (cores baseadas em azul, cinza e branco)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#fffff', // azul intenso para elementos principais
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+            },
+            surface: {
+              DEFAULT: '#ffffff',
+              soft: '#f7f8fb', // cinza bem claro para áreas
+            },
+          },
+          boxShadow: {
+            soft: '0 6px 24px rgba(0, 0, 0, 0.06)',
+            inset: 'inset 0 1px 0 rgba(255,255,255,0.6)',
+          },
+          borderRadius: {
+            xl2: '1.2rem',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Estilos adicionais -->
+  <style>
+    /* Microanimações suaves */
+    .hover-elevate {
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .hover-elevate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+      border-color: rgba(30,58,138,0.18);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.1rem;
+      height: 1.6rem;
+      padding: 0 .5rem;
+      font-size: .75rem;
+      font-weight: 700;
+      border-radius: .6rem;
+      letter-spacing: .02em;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+    .table-sticky thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: saturate(1.1) blur(4px);
+    }
+    .dark .table-sticky thead th {
+      background: rgba(3,7,18,0.6);
+      backdrop-filter: saturate(1.1) blur(4px);
+    }
+    /* Listrado discreto */
+    .striped tbody tr:nth-child(odd) td {
+      background: rgba(99,102,241,0.03);
+    }
+    .dark .striped tbody tr:nth-child(odd) td {
+      background: rgba(99,102,241,0.06);
+    }
+    /* Foco acessível */
+    :focus-visible {
+      outline: 2px solid #1e3a8a;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans bg-surface-soft text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Header fixo minimalista -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="menuBtn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover-elevate" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-5 h-5 text-slate-700 dark:text-slate-200"></i>
+        </button>
+        <div class="flex flex-col">
+          <span class="text-sm text-slate-500 dark:text-slate-400">Bem-vindo</span>
+          <span class="text-base font-semibold text-slate-800 dark:text-slate-100">Rafael P. de Oliveira</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover-elevate" aria-label="Alternar tema">
+          <i data-lucide="moon" class="w-5 h-5 text-slate-700 dark:text-slate-200"></i>
+        </button>
+        <button id="logoutBtn" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover-elevate flex items-center gap-2">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span class="text-sm font-medium">Sair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container principal -->
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Card principal do Boletim -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl2 shadow-soft hover-elevate">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-semibold text-slate-900 dark:text-white">Boletim Escolar</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Acompanhe seu desempenho e histórico de matrícula.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="showReport" class="px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary-700 focus-visible:outline-primary hover-elevate transition">
+            Exibir boletim
+          </button>
+          <button id="generateReport" class="px-4 py-2 rounded-lg bg-white text-primary font-semibold border border-primary hover:bg-primary-50 dark:bg-transparent dark:hover:bg-slate-800/50 hover-elevate transition">
+            Gerar boletim
+          </button>
+        </div>
+      </div>
+
+
+      </div>
+
+      <!-- Barra informativa clicável -->
+      <button id="infoBar" class="w-full text-left px-6 py-3 bg-primary-100 dark:bg-slate-800 text-primary-800 dark:text-slate-100 border-t border-slate-200 dark:border-slate-800 hover:bg-primary-50 dark:hover:bg-slate-800/70 transition">
+        <div class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span class="text-sm font-medium">Clique na menção para visualizar as avaliações realizadas em sala</span>
+        </div>
+      </button>
+
+      <!-- Tabela de desempenho -->
+      <div class="px-6 py-6">
+        <div class="rounded-xl2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft overflow-hidden">
+          <div class="max-h-[520px] overflow-auto table-sticky striped">
+            <table class="min-w-full text-sm">
+              <thead class="text-slate-600 dark:text-slate-300">
+                <tr class="bg-surface-soft dark:bg-slate-900/40">
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Componente</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">1ª Sin</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">2ª Sin</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">3ª Sin</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">4ª Sin</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Final</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">CH</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Aulas</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Faltas</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Frequência %</th>
+                  <th class="text-left font-semibold px-4 py-3 border-b border-slate-200 dark:border-slate-800">Situação</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-700 dark:text-slate-200">
+                <!-- Linha 1 -->
+                <tr class="group">
+                  <td class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="book" class="w-4 h-4 text-slate-400"></i>
+                      Matemática
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-primary-100 text-primary-800 hover:bg-primary-200 transition">MB</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-green-100 text-green-700 hover:bg-green-200 transition">B</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-amber-100 text-amber-700 hover:bg-amber-200 transition">R</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-red-100 text-red-700 hover:bg-red-200 transition">I</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="badge bg-primary-100 text-primary-800">MB</span>
+                  </td>
+                  <td class="px-4 py-3 border-b">80</td>
+                  <td class="px-4 py-3 border-b">32</td>
+                  <td class="px-4 py-3 border-b">2</td>
+                  <td class="px-4 py-3 border-b">93,7%</td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>Aprovado
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Linha 2 -->
+                <tr class="group">
+                  <td class="px-4 py-3 border-b">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="book" class="w-4 h-4 text-slate-400"></i>
+                      Língua Portuguesa E Literatura
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-green-100 text-green-700 hover:bg-green-200 transition">B</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-primary-100 text-primary-800 hover:bg-primary-200 transition">MB</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-amber-100 text-amber-700 hover:bg-amber-200 transition">R</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-slate-200 text-slate-700 hover:bg-slate-300 transition">NA</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="badge bg-green-100 text-green-700">B</span>
+                  </td>
+                  <td class="px-4 py-3 border-b">60</td>
+                  <td class="px-4 py-3 border-b">24</td>
+                  <td class="px-4 py-3 border-b">1</td>
+                  <td class="px-4 py-3 border-b">95,8%</td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>Aprovado
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Linha 3 -->
+                <tr class="group">
+                  <td class="px-4 py-3 border-b">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="cpu" class="w-4 h-4 text-slate-400"></i>
+                      Desenvolvimento de Jogos Web
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-amber-100 text-amber-700 hover:bg-amber-200 transition">R</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-green-100 text-green-700 hover:bg-green-200 transition">B</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-primary-100 text-primary-800 hover:bg-primary-200 transition">MB</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-green-100 text-green-700 hover:bg-green-200 transition">B</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="badge bg-green-100 text-green-700">B</span>
+                  </td>
+                  <td class="px-4 py-3 border-b">100</td>
+                  <td class="px-4 py-3 border-b">40</td>
+                  <td class="px-4 py-3 border-b">0</td>
+                  <td class="px-4 py-3 border-b">100%</td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>Aprovado
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Linha 4 -->
+                <tr class="group">
+                  <td class="px-4 py-3 border-b">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="beaker" class="w-4 h-4 text-slate-400"></i>
+                      Ciências
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-red-100 text-red-700 hover:bg-red-200 transition">I</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-amber-100 text-amber-700 hover:bg-amber-200 transition">R</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-green-100 text-green-700 hover:bg-green-200 transition">B</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <button class="badge bg-primary-100 text-primary-800 hover:bg-primary-200 transition">MB</button>
+                  </td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="badge bg-green-100 text-green-700">B</span>
+                  </td>
+                  <td class="px-4 py-3 border-b">80</td>
+                  <td class="px-4 py-3 border-b">32</td>
+                  <td class="px-4 py-3 border-b">3</td>
+                  <td class="px-4 py-3 border-b">90,6%</td>
+                  <td class="px-4 py-3 border-b">
+                    <span class="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>Aprovado
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Adicione mais componentes conforme necessário -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé minimalista -->
+    <footer class="mt-10 text-sm text-slate-500 dark:text-slate-400 flex items-center justify-between">
+      <span>© 2025 • Centro Paula Souza</span>
+    </footer>
+  </main>
+
+  <!-- Drawer lateral simples (opcional) -->
+  <aside id="drawer" class="fixed top-16 left-0 w-[320px] max-w-[85vw] h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-soft transform -translate-x-full transition-transform">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Navegação</span>
+      <button id="closeDrawer" class="p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60" aria-label="Fechar">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <nav class="p-4 space-y-1">
+      <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200">
+        <i data-lucide="home" class="w-4 h-4"></i> Início
+      </a>
+      <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60">
+        <i data-lucide="file-text" class="w-4 h-4"></i> Boletim
+      </a>
+      <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60">
+        <i data-lucide="calendar" class="w-4 h-4"></i> Calendário
+      </a>
+      <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60">
+        <i data-lucide="settings" class="w-4 h-4"></i> Preferências
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Backdrop do drawer -->
+  <div id="backdrop" class="fixed inset-0 bg-black/30 hidden"></div>
+
+  <!-- Scripts de interação -->
+  <script>
+    // Inicializa Lucide Icons
+    lucide.createIcons();
+
+    // Tema escuro (persistência em localStorage)
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') html.classList.add('dark');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Drawer lateral
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeDrawer = document.getElementById('closeDrawer');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeDrawerFn() {
+      drawer.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+    menuBtn.addEventListener('click', openDrawer);
+    closeDrawer.addEventListener('click', closeDrawerFn);
+    backdrop.addEventListener('click', closeDrawerFn);
+
+    // Barra informativa
+    const infoBar = document.getElementById('infoBar');
+    infoBar.addEventListener('click', () => {
+      alert('Dica: Clique nas menções (MB, B, R, I, NA) para ver detalhes das avaliações da disciplina.');
+    });
+
+    // Ações dos botões principais
+    document.getElementById('showReport').addEventListener('click', () => {
+      // Placeholder: rolar até tabela
+      document.querySelector('table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('generateReport').addEventListener('click', () => {
+      alert('Gerando boletim em PDF (exemplo).');
+    });
+
+    // Click nas badges para exibir avaliações (exemplo)
+    document.querySelectorAll('tbody .badge').forEach(b => {
+      b.addEventListener('click', () => {
+        const comp = b.closest('tr').querySelector('td').innerText.trim();
+        const mention = b.textContent.trim();
+        alert(`Componente: ${comp}\nMenção: ${mention}\nAbrindo avaliações... (exemplo)`);
+      });
+    });
+
+    // Logout (placeholder)
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      const ok = confirm('Deseja sair do portal?');
+      if (ok) location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

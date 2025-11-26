@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Acadêmico — Inspiração</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cabeçalho fixo -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="sidebarToggle" class="icon-btn" aria-label="Alternar menu">
+        <!-- Ícone de menu (hamburger) -->
+        <svg width="20" height="20" viewBox="0 0 24 24" class="icon">
+          <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="brand">
+        <span class="brand-title">Portal Acadêmico</span>
+        <span class="brand-sub">Ambiente do estudante</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user">
+        <div class="user-info">
+          <span class="user-name">Rafael P. de Oliveira</span>
+          <span class="user-role">Aluno</span>
+        </div>
+        <div class="avatar" aria-hidden="true">
+          <img src="petelincar.jpeg" alt="Foto do usuário" />
+        </div>
+      </div>
+      <button class="btn btn-outline" id="logoutBtn">
+        <!-- Ícone de sair -->
+        <svg width="18" height="18" viewBox="0 0 24 24" class="icon">
+          <path d="M10 17l5-5-5-5M15 12H3M21 3v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Sair
+      </button>
+    </div>
+  </header>
+
+  <!-- Layout principal em 3 colunas -->
+  <div class="app-shell">
+    <!-- Coluna esquerda: menu lateral -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <div class="nav-section">
+          <div class="nav-label">Navegação</div>
+          <ul class="nav-list">
+            <li class="nav-item active">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M3 9.5l9-6 9 6V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Início</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M4 4h16v4H4zM4 10h16v10H4z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Downloads</span>
+              </a>
+            </li>
+            <li class="nav-item has-children">
+              <button class="nav-expand">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M12 6l-8 8h16z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Informações</span>
+                <span class="chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+              <ul class="sub-list">
+                <li><a href="#">Dados do curso</a></li>
+                <li><a href="#">Calendário</a></li>
+                <li><a href="#">Regulamentos</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="boletim.html">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M4 5h16v4H4zM4 11h16v8H4z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Boletim</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" fill="currentColor"/>
+                    <path d="M4 20c0-4 4-7 8-7s8 3 8 7" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Frequência</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M6 4h12v16H6zM9 7h6M9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Ocorrências</span>
+              </a>
+            </li>
+            <li class="nav-item has-children">
+              <button class="nav-expand">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M12 3l9 4-9 4-9-4 9-4zm0 9l9 4-9 4-9-4 9-4z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Solicitações</span>
+                <span class="chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+              <ul class="sub-list">
+                <li><a href="#">Atestados</a></li>
+                <li><a href="#">Declarações</a></li>
+                <li><a href="#">Histórico</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5 0-9 3-9 7h18c0-4-4-7-9-7z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Cadastro</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M4 4h16v16H4zM7 8h10M7 12h10M7 16h10" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Sugestões</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 7v6M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Sobre o portal</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Preferências</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Acessibilidade</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#">
+                <span class="nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M6 12l6-6 6 6-6 6z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="nav-text">Tema</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <footer class="sidebar-footer">
+        <small>v1.0 • Portal Acadêmico</small>
+      </footer>
+    </aside>
+
+    <!-- Coluna central: informações principais -->
+    <main class="main">
+      <section class="card card-student">
+        <div class="card-header">
+          <div class="profile">
+            <div class="avatar large">
+              <img src="petelincar.jpeg" alt="Foto do estudante" />
+            </div>
+            <div class="profile-info">
+              <h1 class="title">Rafael P. de Oliveira</h1>
+              <p class="subtitle">RM: 25075 • Série: 1ª • Período: Integral</p>
+              <div class="tags">
+                <span class="tag">Ensino Médio E Técnico</span>
+                <span class="tag">Programação de Jogos Digitais</span>
+                <span class="tag">Turma B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body grid grid-2">
+          <div class="info-block">
+            <h3 class="block-title">Dados acadêmicos</h3>
+            <ul class="info-list">
+              <li><strong>Escola:</strong> Etec Carmelina Barbosa</li>
+              <li><strong>Local:</strong> Dracena/SP</li>
+              <li><strong>Turno:</strong> Manhã/Tarde</li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h3 class="block-title">Contato</h3>
+            <ul class="info-list">
+              <li><strong>E-mail:</strong> rafael.oliveira967@etec.sp.gov.br</li>
+              <li><strong>Telefone:</strong> (18) 97602-4695</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<br>
+      <!-- Conteúdo adicional da coluna central (exemplo) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Atualizações recentes</h2>
+        </div>
+        <div class="card-body">
+          <ul class="updates">
+            <li>
+              <span class="update-title">Publicação do calendário letivo</span>
+              <span class="update-meta">Hoje • Secretaria</span>
+            </li>
+            <li>
+              <span class="update-title">Material complementar disponível</span>
+              <span class="update-meta">Ontem • Coordenação</span>
+            </li>
+            <li>
+              <span class="update-title">Aviso de reunião de pais</span>
+              <span class="update-meta">3 dias atrás • Comunicação</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Coluna direita: cards de pendências, Office 365 e apps -->
+    <aside class="rightbar">
+      <section class="card card-warning">
+        <div class="card-header">
+          <h2 class="card-title">Pendências</h2>
+          <span class="badge badge-warning">3</span>
+        </div>
+        <div class="card-body">
+          <ul class="todo-list">
+            <li>
+              <button class="todo-item">
+                <span class="dot dot-warning"></span>
+                <span class="todo-text">Questionário socioeconômico</span>
+                <span class="chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="todo-item">
+                <span class="dot dot-warning"></span>
+                <span class="todo-text">Atualizar dados cadastrais</span>
+                <span class="chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="todo-item">
+                <span class="dot dot-warning"></span>
+                <span class="todo-text">Conferir termo de uso</span>
+                <span class="chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-warning">Ver todas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Office 365</h2>
+        </div>
+        <div class="card-body">
+          <p class="muted">Acesse seus aplicativos com o e-mail institucional.</p>
+          <div class="email-row">
+            <span class="email-label">E-mail:</span>
+            <span class="email-value">rafael.oliveira967@etec.sp.gov.br</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn">Abrir Office 365</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Aplicativos</h2>
+        </div>
+        <div class="card-body apps">
+          <button class="app-btn">
+            <!-- Android -->
+            <svg width="28" height="28" viewBox="0 0 24 24">
+              <path d="M7 7h10v10H7zM5 9v6M19 9v6M9 5l-1.5-2M15 5l1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Android</span>
+          </button>
+          <button class="app-btn">
+            <!-- iOS -->
+            <svg width="28" height="28" viewBox="0 0 24 24">
+              <path d="M16 6c-2 0-3 1-4 1s-2-1-4-1C2 6 2 14 6 14c2 0 3-1 4-1s2 1 4 1c4 0 4-8 2-8zM12 18c-1 0-2 .5-3 1-1 .7-2 1-3 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>iOS</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="rightbar-footer">
+        <small>© 2025 — Centro Paula Souza</small>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Rodapé global minimalista -->
+  <footer class="global-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <small>Feito para demonstração • Layout inspirado • Conteúdo fictício</small>
+      </div>
+      <div class="footer-right">
+        <small>Inter / Roboto • Flexbox & Grid • Responsivo</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
